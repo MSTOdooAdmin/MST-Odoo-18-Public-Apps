@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mst_sequence_view_inherit_fy_affixes" model="ir.ui.view">
+        <field name="name">ir.sequence.form.inherit.mst.fiscal.year</field>
+        <field name="model">ir.sequence</field>
+        <field name="inherit_id" ref="base.sequence_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_range_ids']/list/field[@name='date_to']" position="after">
+                <field name="prefix"/>
+                <field name="suffix"/>
+            </xpath>
+            <!-- under the date range table: the same in Odoo 19 and 20 (the legend group changed) -->
+            <xpath expr="//field[@name='date_range_ids']" position="after">
+                <group invisible="not use_date_range">
+                    <div colspan="2">
+                        Use %%(prefix)s and %%(suffix)s to insert the Prefix and Suffix of the date range,
+                        e.g. INV/%%(prefix)s/ with a range prefix 2025-26 gives INV/2025-26/0001.
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
