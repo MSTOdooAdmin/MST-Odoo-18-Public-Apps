@@ -14,9 +14,9 @@ range the number is taken from, so numbering restarts each financial year.
 Example: sequence prefix SO/%(prefix)s/ and a date range 01/04/2026 - 31/03/2027
 with prefix 2026-27 gives SO/2026-27/0001.
     """,
-    'author': 'Mind Spark Technologies',
-    'company': 'Mind Spark Technologies',
-    'maintainer': 'Mind Spark Technologies',
+    'author': 'MindSpark Technologies',
+    'company': 'MindSpark Technologies',
+    'maintainer': 'MindSpark Technologies',
     'website': 'https://www.mindsparktechnologies.com',
     "license": "LGPL-3",
     'depends': ['base'],
