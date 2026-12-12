@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Odoo Stock Inventory Adjustment | Physical Counts &amp; Stock Reconciliation</title>
+    <meta name="description" content="Manage Odoo 18 stock inventory adjustments by product, category, location or lot/serial number. Review physical counts, stock differences, update reasons and movement history." />
+    <meta name="keywords" content="Odoo Stock Inventory Adjustment, Odoo 18 Physical Count, Stock Reconciliation, Inventory Count, Lot Serial Count, Inventory Adjustment Reason, Stock Movement History, MindSpark Odoo Apps" />
+    <link rel="canonical" href="https://mindsparktechnologies.com/odoo" />
+    <meta property="og:title" content="Odoo Stock Inventory Adjustment | Physical Counts &amp; Stock Reconciliation" />
+    <meta property="og:description" content="Organize Odoo 18 warehouse stock counts by product, category, location or lot/serial number, record an adjustment reason and follow the movement history." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mindsparktechnologies.com/odoo" />
+    <meta property="og:image" content="assets/icon.png" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Odoo Stock Inventory Adjustment",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Odoo 18",
+      "description": "Manage Odoo 18 stock inventory adjustments by product, category, location or lot/serial number. Review physical counts, stock differences, update reasons and movement history.",
+      "author": {"@type": "Organization", "name": "Mind Spark Technologies", "url": "https://mindsparktechnologies.com"}
+    }
+    </script>
+</head>
+<body style="margin:0;padding:0;background-color:#faf8ff;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;max-width:100%;overflow-x:hidden;">
+<style>
+.oe_container, table, td, tr, div, p, img, a, span { box-sizing: border-box; }
+.oe_container { width: 100% !important; max-width: 1180px; }
+img { height: auto; max-width: 100%; }
+.mdb-col-2, .mdb-col-3, .mdb-col-4, .mdb-col-5 {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.mdb-col-2 > div, .mdb-col-3 > div, .mdb-col-4 > div, .mdb-col-5 > div,
+.mdb-col-3 > table {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 1199px) {
+  .oe_container { padding-left: 20px !important; padding-right: 20px !important; }
+  .mdb-col-4, td.mdb-col-4, .mdb-fluid {
+    flex: 1 1 50% !important;
+    width: 50% !important;
+    min-width: 50% !important;
+    max-width: 50% !important;
+    padding: 8px !important;
+  }
+  .mdb-col-3, td.mdb-col-3, .mdb-col-2, td.mdb-col-2 {
+    flex: 1 1 50% !important;
+    width: 50% !important;
+    min-width: 50% !important;
+    max-width: 50% !important;
+    padding: 8px !important;
+  }
+  .mdb-col-5, td.mdb-col-5 {
+    flex: 1 1 50% !important;
+    width: 50% !important;
+    min-width: 50% !important;
+    max-width: 50% !important;
+    padding: 8px !important;
+  }
+}
+@media (max-width: 767px) {
+  .oe_container { padding-left: 16px !important; padding-right: 16px !important; }
+  .mdb-col-4, td.mdb-col-4, .mdb-col-3, td.mdb-col-3, .mdb-col-5, td.mdb-col-5, .mdb-col-2, td.mdb-col-2, .mdb-fluid {
+    flex: 1 1 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 0 !important;
+  }
+  .mdb-col-stack, td.mdb-col-stack {
+    display: block !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    padding: 12px 0 !important;
+    text-align: center !important;
+  }
+  .mdb-col-4 > div, .mdb-col-3 > div, .mdb-col-2 > div, .mdb-col-5 > div,
+  .mdb-col-3 > table {
+    min-height: 0 !important;
+    height: auto !important;
+  }
+}
+.mdb-eq-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: 1fr;
+  width: 100% !important;
+  align-items: stretch;
+}
+.mdb-eq-3 > td {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: none !important;
+}
+@media (max-width: 1199px) {
+  .mdb-eq-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 767px) {
+  .mdb-eq-3 {
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: auto !important;
+  }
+}
+.mdb-center-4, .mdb-hero-row {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+.mdb-center-4:after, .mdb-hero-row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.mdb-center-4 > .mdb-col-4,
+.mdb-center-4 > [class*="col-"] {
+  float: left;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  box-sizing: border-box !important;
+}
+.mdb-hero-row > [class*="col-"] {
+  float: left;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .mdb-center-4 > .mdb-col-4,
+  .mdb-center-4 > .col-md-6 {
+    width: 50% !important;
+    max-width: 50% !important;
+  }
+}
+
+.mdb-header-row, .mdb-demo-row {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+.mdb-header-row:after, .mdb-demo-row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.mdb-header-row > [class*="col-"],
+.mdb-demo-row > [class*="col-"] {
+  float: left;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+@media (min-width: 768px) {
+  .mdb-header-row > .mdb-h-logo { width: 38% !important; max-width: 38% !important; }
+  .mdb-header-row > .mdb-h-badge { width: 17% !important; max-width: 17% !important; }
+  .mdb-header-row > .mdb-h-meta { width: 45% !important; max-width: 45% !important; }
+  .mdb-demo-row > .mdb-demo-copy { width: 54% !important; max-width: 54% !important; }
+  .mdb-demo-row > .mdb-demo-qr { width: 45% !important; max-width: 45% !important; }
+}
+.mdb-instant {
+  display: inline-block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  white-space: normal;
+}
+@media (min-width: 992px) {
+  .mdb-instant {
+    white-space: nowrap !important;
+    max-width: 100% !important;
+  }
+  .mdb-hero-row > .col-lg-6 {
+    width: 50% !important;
+    max-width: 50% !important;
+  }
+}
+@media (min-width: 1200px) {
+  .mdb-center-4 > .mdb-col-4,
+  .mdb-center-4 > .col-xl-3 {
+    width: 25% !important;
+    max-width: 25% !important;
+  }
+}
+
+.mdb-store-row, .mdb-center-4 {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+  justify-content: center;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+.mdb-store-row:after, .mdb-center-4:after { content: none; display: none; }
+.mdb-store-row > [class*="col-"],
+.mdb-center-4 > [class*="col-"],
+.mdb-center-4 > .mdb-col-4 {
+  float: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.mdb-store-row > [class*="col-"] > div,
+.mdb-store-row > [class*="col-"] > table,
+.mdb-center-4 > [class*="col-"] > div {
+  flex: 1 1 auto;
+  height: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.mdb-store-row p, .mdb-store-row b {
+  display: block;
+  max-width: 100%;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .mdb-store-row > .col-md-6,
+  .mdb-center-4 > .col-md-6,
+  .mdb-center-4 > .mdb-col-4 {
+    width: 50% !important;
+    max-width: 50% !important;
+  }
+}
+@media (min-width: 1200px) {
+  .mdb-store-row > .col-md-6 { width: 50% !important; max-width: 50% !important; }
+  .mdb-store-row > .col-xl-3, .mdb-center-4 > .col-xl-3, .mdb-center-4 > .mdb-col-4 {
+    width: 25% !important;
+    max-width: 25% !important;
+  }
+  .mdb-store-row > .col-xl-4 { width: 33.333% !important; max-width: 33.333% !important; }
+  .mdb-store-row > .col-xl { width: 20% !important; max-width: 20% !important; }
+}
+</style>
+
+<section class="oe_container" style="width:100%;max-width:1180px;margin:0 auto;padding:12px 14px 0;font-family:Arial,Helvetica,sans-serif;color:#2b2b2b;box-sizing:border-box;">
+<div class="mdb-resp mdb-header" style="font-family:Arial,Helvetica,sans-serif;margin:0 auto 18px;background-color:#ffffff;border:1px solid #e8e8e8;border-radius:12px;width:100%;max-width:100%;overflow:hidden;">
+<div class="row mdb-header-row" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;margin:0;">
+<div class="col-12 col-md-5 mdb-h-logo" style="font-family:Arial,Helvetica,sans-serif;padding:22px 16px 22px 28px;text-align:left;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<img alt="Mind Spark Technologies" src="https://mlnks.in/Mst/mst_stock_inventory_18" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:320px;height:auto;display:block;border:0;" />
+</div>
+<div class="col-12 col-md-2 mdb-h-badge" style="font-family:Arial,Helvetica,sans-serif;padding:22px 10px;text-align:center;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<img alt="Odoo 18" src="asset/header/v18.webp" style="font-family:Arial,Helvetica,sans-serif;max-width:155px;width:100%;height:auto;display:block;margin:0 auto;border:0;" />
+</div>
+<div class="col-12 col-md-5 mdb-h-meta" style="font-family:Arial,Helvetica,sans-serif;padding:22px 28px 22px 10px;text-align:right;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;margin:0 0 10px;text-align:right;max-width:100%;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;font-size:15px;font-weight:800;color:#555;margin-right:8px;">Supports:</span>
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;background-color:#75499a;color:#fff;font-size:14px;font-weight:800;padding:8px 22px;border-radius:28px;margin:4px;">Community</span>
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;background-color:#8d3f7b;color:#fff;font-size:14px;font-weight:800;padding:8px 22px;border-radius:28px;margin:4px;">Enterprise</span>
+</div>
+<div style="font-family:Arial,Helvetica,sans-serif;text-align:right;max-width:100%;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;font-size:15px;font-weight:800;color:#555;margin-right:8px;">Availability:</span>
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;border:1px solid #e6e6e6;background-color:#ffffff;color:#333;font-size:14px;font-weight:600;padding:8px 16px;border-radius:26px;margin:4px;">Odoo.sh</span>
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;border:1px solid #e6e6e6;background-color:#ffffff;color:#333;font-size:14px;font-weight:600;padding:8px 16px;border-radius:26px;margin:4px;">On Premise</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MDB-TOP: hero + overview cards (Apps Store safe) -->
+<section class="oe_container" id="overview" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:1180px;margin:0 auto;padding:0 14px;box-sizing:border-box;background-color:#faf8ff;">
+<table class="mdb-resp" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;border-collapse:collapse;background-color:#0e0a2a;background-image:linear-gradient(135deg,#0e0a2a,#3a2258);display:block;width:100%;max-width:100%;">
+<tr style="display:block;width:100%;">
+<td style="font-family:Arial,Helvetica,sans-serif;padding:64px 16px 96px;display:block;width:100%;max-width:100%;">
+<div class="row mdb-hero-row" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;margin:0;">
+<div class="col-12 col-lg-6 mdb-col mdb-col-stack" style="font-family:Arial,Helvetica,sans-serif;padding:8px 16px;color:#ffffff;display:block;vertical-align:top;max-width:100%;min-width:0;font-size:16px;overflow-wrap:break-word;">
+<p style="font-family:Arial,Helvetica,sans-serif;display:inline-block;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#e6dcff;background-color:rgba(255,255,255,0.12);padding:7px 14px;border-radius:99px;margin:0 0 18px;line-height:1.4;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;width:9px;height:9px;border-radius:50%;background-color:#ff5c8a;margin-right:8px;vertical-align:middle;"></span>Odoo Stock Counting · Inventory Reconciliation</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-weight:800;line-height:1.05;margin:0 0 16px;padding:0;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:32px;font-size:clamp(28px, 6vw, 52px);word-break:normal;overflow-wrap:break-word;font-weight:800;color:#ffffff;letter-spacing:-0.03em;">Stock <em style="font-family:Arial,Helvetica,sans-serif;font-style:normal;color:#ffc857;">Inventory</em> Adjustment</span>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;margin-top:14px;font-size:22px;font-size:clamp(20px, 3.4vw, 32px);font-weight:800;color:#7ee0ff;line-height:1.15;overflow-wrap:break-word;">Physical counts. Clear scope. Traceable stock corrections.</span>
+</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:19px;color:#dcd2f5;max-width:520px;line-height:1.55;margin:0 0 18px;">Organize warehouse stock counts by product, category, location or lot/serial number. Review counted quantities, record an adjustment reason and follow the relevant movement history.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0 0 18px;"><span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:4px 6px 4px 0;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,0.28);background-color:rgba(255,255,255,0.08);color:#ffffff;font-size:12px;font-weight:600;">Physical counts</span><span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:4px 6px 4px 0;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,0.28);background-color:rgba(255,255,255,0.08);color:#ffffff;font-size:12px;font-weight:600;">Locations</span><span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:4px 6px 4px 0;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,0.28);background-color:rgba(255,255,255,0.08);color:#ffffff;font-size:12px;font-weight:600;">Lots / Serials</span><span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:4px 6px 4px 0;padding:5px 11px;border-radius:99px;border:1px solid rgba(255,255,255,0.28);background-color:rgba(255,255,255,0.08);color:#ffffff;font-size:12px;font-weight:600;">Update reasons</span></p>
+<a href="#walkthrough" style="font-family:Arial,Helvetica,sans-serif;display:inline-block;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:800;font-size:15px;max-width:100%;margin:4px 10px 4px 0;background-color:#ffc857;color:#1a1236;">Explore the Workflow</a>
+<a href="#setup" style="font-family:Arial,Helvetica,sans-serif;display:inline-block;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:800;font-size:15px;max-width:100%;margin:4px 0;background-color:#ffffff;color:#0e0a2a;">See the 5-Step Process</a>
+</div>
+<div class="col-12 col-lg-6 mdb-col mdb-col-stack" style="font-family:Arial,Helvetica,sans-serif;padding:8px 12px;display:block;vertical-align:top;max-width:100%;min-width:0;font-size:16px;overflow-wrap:break-word;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;border-collapse:collapse;border-radius:16px;background-color:#1a1236;border:1px solid rgba(255,255,255,0.12);">
+<tr><td style="font-family:Arial,Helvetica,sans-serif;padding:11px 14px;background-color:#251d46;color:#b9aedd;font-size:12px;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle;background-color:#ff5f57;"></span><span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle;background-color:#febc2e;"></span><span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle;background-color:#28c840;margin-right:8px;"></span>Inventory Adjustment Group · In Progress
+</td></tr>
+<tr><td style="font-family:Arial,Helvetica,sans-serif;padding:12px;line-height:0;background-color:#ffffff;">
+<img src="assets/inventory-adjustment-progress-and-counts.gif" alt="Odoo inventory adjustment group with Adjustments smart button and In Progress controls" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;height:auto;display:block;border:0;border-radius:10px;" />
+</td></tr>
+<tr><td style="font-family:Arial,Helvetica,sans-serif;padding:12px 14px;background-color:#251d46;color:#e6dcff;font-size:13px;line-height:1.4;border-radius:0 0 16px 16px;">
+<img src="assets/icon.png" alt="Stock Inventory Adjustment application icon" style="font-family:Arial,Helvetica,sans-serif;width:30px;height:30px;display:inline-block;vertical-align:middle;margin-right:10px;border:0;border-radius:8px;" />Stock Inventory Adjustment · Odoo 18
+</td></tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+</table>
+<div class="row mdb-center-4" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;margin:-40px auto 0;"><div class="col-12 col-md-6 col-xl-3 mdb-col mdb-col-4" style="font-family:Arial,Helvetica,sans-serif;padding:0 8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;word-break:normal;">
+<a href="#features" style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border-radius:16px;padding:20px 16px;text-align:center;border:1px solid #e8e1f5;border-top:4px solid #43b59c;text-decoration:none;">
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:22px;color:#0e0a2a;font-weight:800;margin-bottom:4px;">5 Selection Modes <span aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;color:#43b59c;">&#8599;</span></b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.4;">Choose a scope that matches the stock count.</span>
+</a>
+</div><div class="col-12 col-md-6 col-xl-3 mdb-col mdb-col-4" style="font-family:Arial,Helvetica,sans-serif;padding:0 8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;word-break:normal;">
+<a href="#walkthrough" style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border-radius:16px;padding:20px 16px;text-align:center;border:1px solid #e8e1f5;border-top:4px solid #ffc857;text-decoration:none;">
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:22px;color:#0e0a2a;font-weight:800;margin-bottom:4px;">Location Control <span aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;color:#ffc857;">&#8599;</span></b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.4;">Review one or several inventory locations.</span>
+</a>
+</div><div class="col-12 col-md-6 col-xl-3 mdb-col mdb-col-4" style="font-family:Arial,Helvetica,sans-serif;padding:0 8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;word-break:normal;">
+<a href="#apply-history" style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border-radius:16px;padding:20px 16px;text-align:center;border:1px solid #e8e1f5;border-top:4px solid #ff5c8a;text-decoration:none;">
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:22px;color:#0e0a2a;font-weight:800;margin-bottom:4px;">Update Reasons <span aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;color:#ff5c8a;">&#8599;</span></b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.4;">Keep a clear explanation with the correction.</span>
+</a>
+</div><div class="col-12 col-md-6 col-xl-3 mdb-col mdb-col-4" style="font-family:Arial,Helvetica,sans-serif;padding:0 8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;word-break:normal;">
+<a href="#apply-history" style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border-radius:16px;padding:20px 16px;text-align:center;border:1px solid #e8e1f5;border-top:4px solid #6d3bd8;text-decoration:none;">
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:22px;color:#0e0a2a;font-weight:800;margin-bottom:4px;">Movement History <span aria-hidden="true" style="font-family:Arial,Helvetica,sans-serif;color:#6d3bd8;">&#8599;</span></b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.4;">Review references, quantities and status.</span>
+</a>
+</div></div>
+<div style="font-family:Arial,Helvetica,sans-serif;margin:26px auto 0;text-align:center;max-width:100%;">
+<a href="#features" style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:4px;padding:8px 16px;font-size:13px;font-weight:700;color:#75499a;text-decoration:none;border:1px solid #e8e1f5;border-radius:22px;background-color:#ffffff;">Features</a>
+<a href="#walkthrough" style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:4px;padding:8px 16px;font-size:13px;font-weight:700;color:#75499a;text-decoration:none;border:1px solid #e8e1f5;border-radius:22px;background-color:#ffffff;">Animated Workflow</a>
+<a href="#setup" style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:4px;padding:8px 16px;font-size:13px;font-weight:700;color:#75499a;text-decoration:none;border:1px solid #e8e1f5;border-radius:22px;background-color:#ffffff;">Process</a>
+<a href="#related-apps" style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:4px;padding:8px 16px;font-size:13px;font-weight:700;color:#75499a;text-decoration:none;border:1px solid #e8e1f5;border-radius:22px;background-color:#ffffff;">Our Apps</a>
+<a href="#faq" style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:4px;padding:8px 16px;font-size:13px;font-weight:700;color:#75499a;text-decoration:none;border:1px solid #e8e1f5;border-radius:22px;background-color:#ffffff;">FAQs</a>
+</div>
+<div style="font-family:Arial,Helvetica,sans-serif;height:32px;line-height:32px;font-size:1px;">&nbsp;</div>
+</section>
+<section class="oe_container" id="features" style="width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;text-align:center;padding-top:64px;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#ff5c8a;margin:0 0 8px;">Inventory Counting Features</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;font-size:clamp(22px, 4.2vw, 38px);line-height:1.12;font-weight:800;letter-spacing:-0.02em;margin:8px 0 12px;color:#1d1633;">Odoo inventory adjustment for clearer physical stock counts</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:17px;color:#625b7a;max-width:660px;margin:0 auto 16px;line-height:1.55;">Bring the count scope, quantity review and movement history into a structured inventory workflow.</p>
+<div>
+<div class="row mdb-store-row justify-content-center" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;margin:24px auto 0;">
+<div class="col-12 col-md-6 col-xl-4" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="display:block;height:100%;min-height:220px;max-width:100%;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:16px;font-family:Arial,Helvetica,sans-serif;padding:22px;text-align:left">
+<span style="display:block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background-color:#7b3bd8;background-image:linear-gradient(135deg,#ff5c8a,#7b3bd8);color:#ffffff;font-weight:800;font-size:14px;font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;">01</span>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">Inventory Adjustment Groups</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:1.5;margin:0;padding:0;color:#625b7a;text-align:left;min-height:66px;">Give each stock-count session a reference, date, company and responsible user.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:12px 0 0;padding:4px 10px;border-radius:8px;background-color:#f1ecfb;color:#5b2fb0;font-size:11px;font-weight:800;">Count Sessions</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-4" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="display:block;height:100%;min-height:220px;max-width:100%;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:16px;font-family:Arial,Helvetica,sans-serif;padding:22px;text-align:left">
+<span style="display:block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background-color:#7b3bd8;background-image:linear-gradient(135deg,#ff5c8a,#7b3bd8);color:#ffffff;font-weight:800;font-size:14px;font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;">02</span>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">Five Product-Selection Methods</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:1.5;margin:0;padding:0;color:#625b7a;text-align:left;min-height:66px;">Count all products, manually selected items, a category, one product or tracked stock.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:12px 0 0;padding:4px 10px;border-radius:8px;background-color:#f1ecfb;color:#5b2fb0;font-size:11px;font-weight:800;">Selection Modes</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-4" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="display:block;height:100%;min-height:220px;max-width:100%;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:16px;font-family:Arial,Helvetica,sans-serif;padding:22px;text-align:left">
+<span style="display:block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background-color:#7b3bd8;background-image:linear-gradient(135deg,#ff5c8a,#7b3bd8);color:#ffffff;font-weight:800;font-size:14px;font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;">03</span>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">Warehouse Location Scope</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:1.5;margin:0;padding:0;color:#625b7a;text-align:left;min-height:66px;">Choose the locations to review and check the Exclude Sublocation setting.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:12px 0 0;padding:4px 10px;border-radius:8px;background-color:#f1ecfb;color:#5b2fb0;font-size:11px;font-weight:800;">Location Scope</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-4" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="display:block;height:100%;min-height:220px;max-width:100%;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:16px;font-family:Arial,Helvetica,sans-serif;padding:22px;text-align:left">
+<span style="display:block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background-color:#7b3bd8;background-image:linear-gradient(135deg,#ff5c8a,#7b3bd8);color:#ffffff;font-weight:800;font-size:14px;font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;">04</span>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">Category &amp; Tracking Controls</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:1.5;margin:0;padding:0;color:#625b7a;text-align:left;min-height:66px;">Review category scope or choose the product and lot/serial reference for a focused count.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:12px 0 0;padding:4px 10px;border-radius:8px;background-color:#f1ecfb;color:#5b2fb0;font-size:11px;font-weight:800;">Lots / Serials</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-4" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="display:block;height:100%;min-height:220px;max-width:100%;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:16px;font-family:Arial,Helvetica,sans-serif;padding:22px;text-align:left">
+<span style="display:block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background-color:#7b3bd8;background-image:linear-gradient(135deg,#ff5c8a,#7b3bd8);color:#ffffff;font-weight:800;font-size:14px;font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;">05</span>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">Draft to Working-Stage Review</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:1.5;margin:0;padding:0;color:#625b7a;text-align:left;min-height:66px;">Use Draft and In Progress stages, the Adjustments smart button and completion controls.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:12px 0 0;padding:4px 10px;border-radius:8px;background-color:#f1ecfb;color:#5b2fb0;font-size:11px;font-weight:800;">Stages</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-4" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="display:block;height:100%;min-height:220px;max-width:100%;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:16px;font-family:Arial,Helvetica,sans-serif;padding:22px;text-align:left">
+<span style="display:block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background-color:#7b3bd8;background-image:linear-gradient(135deg,#ff5c8a,#7b3bd8);color:#ffffff;font-weight:800;font-size:14px;font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;">06</span>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">On-Hand &amp; Counted Quantities</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:1.5;margin:0;padding:0;color:#625b7a;text-align:left;min-height:66px;">Compare recorded stock with the physical quantity before applying a correction.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:12px 0 0;padding:4px 10px;border-radius:8px;background-color:#f1ecfb;color:#5b2fb0;font-size:11px;font-weight:800;">Count Review</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-4" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="display:block;height:100%;min-height:220px;max-width:100%;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:16px;font-family:Arial,Helvetica,sans-serif;padding:22px;text-align:left">
+<span style="display:block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background-color:#7b3bd8;background-image:linear-gradient(135deg,#ff5c8a,#7b3bd8);color:#ffffff;font-weight:800;font-size:14px;font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;">07</span>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">Selected-Row &amp; Line Actions</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:1.5;margin:0;padding:0;color:#625b7a;text-align:left;min-height:66px;">Use the displayed count, relocation, preset and per-line controls on the intended records.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:12px 0 0;padding:4px 10px;border-radius:8px;background-color:#f1ecfb;color:#5b2fb0;font-size:11px;font-weight:800;">Line Actions</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-4" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="display:block;height:100%;min-height:220px;max-width:100%;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:16px;font-family:Arial,Helvetica,sans-serif;padding:22px;text-align:left">
+<span style="display:block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background-color:#7b3bd8;background-image:linear-gradient(135deg,#ff5c8a,#7b3bd8);color:#ffffff;font-weight:800;font-size:14px;font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;">08</span>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">Adjustment Reason Prompt</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:1.5;margin:0;padding:0;color:#625b7a;text-align:left;min-height:66px;">Record an Inventory Reason when confirming the quantity update.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:12px 0 0;padding:4px 10px;border-radius:8px;background-color:#f1ecfb;color:#5b2fb0;font-size:11px;font-weight:800;">Update Reason</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-4" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="display:block;height:100%;min-height:220px;max-width:100%;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:16px;font-family:Arial,Helvetica,sans-serif;padding:22px;text-align:left">
+<span style="display:block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background-color:#7b3bd8;background-image:linear-gradient(135deg,#ff5c8a,#7b3bd8);color:#ffffff;font-weight:800;font-size:14px;font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;">09</span>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">Stock Movement Traceability</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;line-height:1.5;margin:0;padding:0;color:#625b7a;text-align:left;min-height:66px;">Review dates, references, products, From / To locations, quantities and status in History.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:12px 0 0;padding:4px 10px;border-radius:8px;background-color:#f1ecfb;color:#5b2fb0;font-size:11px;font-weight:800;">History</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="oe_container" id="walkthrough" style="width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;text-align:center;padding-top:64px;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#ff5c8a;margin:0 0 8px;">Animated Workflow</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;font-size:clamp(22px, 4.2vw, 38px);line-height:1.12;font-weight:800;letter-spacing:-0.02em;margin:8px 0 12px;color:#1d1633;">Follow the stock inventory adjustment workflow</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:17px;color:#625b7a;max-width:660px;margin:0 auto 16px;line-height:1.55;">Review the setup, working-stage controls and quantity-update steps in three short animations — the numbered steps match what you see on screen.</p>
+</section>
+<section class="oe_container" id="scope-selection" style="width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;text-align:center;padding-top:40px;">
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:920px;margin:0 auto 24px;text-align:center;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#ff5c8a;margin:0 0 8px;">01 · Product &amp; Location Selection</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;font-size:clamp(22px, 4.2vw, 38px);line-height:1.12;font-weight:800;letter-spacing:-0.02em;margin:8px 0 12px;color:#1d1633;">Install the module and define the physical count scope</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:17px;color:#625b7a;max-width:820px;margin:0 auto 16px;line-height:1.55;">Follow the setup screens from the module card through all five product-selection methods.</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:900px;margin:16px auto 0;border-collapse:separate;border-spacing:0;">
+<tr style="display:flex;flex-wrap:wrap;justify-content:center;width:100%;">
+<td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#ff4f8b;color:#ffffff;font-weight:800;font-size:13px;">1</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">All Products</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Start with a broad product scope and the required locations.</span></td>
+</tr></table>
+</div>
+</td><td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#f5a623;color:#ffffff;font-weight:800;font-size:13px;">2</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Manual Selection</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Choose the products to review.</span></td>
+</tr></table>
+</div>
+</td><td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#14b8a6;color:#ffffff;font-weight:800;font-size:13px;">3</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Product Category</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Focus the count on a product family.</span></td>
+</tr></table>
+</div>
+</td><td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#8b5cf6;color:#ffffff;font-weight:800;font-size:13px;">4</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">One Product</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Count a particular item across the selected locations.</span></td>
+</tr></table>
+</div>
+</td><td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#f97316;color:#ffffff;font-weight:800;font-size:13px;">5</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Lot / Serial Number</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Select the tracked product and tracking reference.</span></td>
+</tr></table>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:1140px;margin:0 auto;border-radius:16px;overflow:hidden;background-color:#1a1236;border:1px solid #ddd5ee;">
+<a href="assets/stock-count-scope-selection.gif" target="_blank" rel="noopener noreferrer" title="Open full-size: Install the Module and Define the Physical Count Scope" style="font-family:Arial,Helvetica,sans-serif;display:block;line-height:0;"><img alt="Install the Module and Define the Physical Count Scope" loading="lazy" src="assets/stock-count-scope-selection.gif" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;height:auto;display:block;border:0;"/></a>
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;padding:14px 20px;background-color:#fff8e6;border-top:3px solid #ffc857;font-size:14px;color:#1d1633;text-align:left;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;padding:2px 9px;border-radius:6px;background-color:#ffc857;color:#1a1236;font-size:11px;font-weight:800;margin-right:8px;">PROCESS</span>Find mst_stock_inventory in Apps, create the inventory group, select locations and review the date, company, assignee and owner.</div>
+</div>
+</section>
+<section class="oe_container" id="count-lines" style="width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;text-align:center;padding-top:40px;">
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:920px;margin:0 auto 24px;text-align:center;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#ff5c8a;margin:0 0 8px;">02 · Working Stage &amp; Quantities</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;font-size:clamp(22px, 4.2vw, 38px);line-height:1.12;font-weight:800;letter-spacing:-0.02em;margin:8px 0 12px;color:#1d1633;">Start the adjustment and review the inventory count lines</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:17px;color:#625b7a;max-width:820px;margin:0 auto 16px;line-height:1.55;">Move from the In Progress group form to the stock-count workspace and its line actions.</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:900px;margin:16px auto 0;border-collapse:separate;border-spacing:0;">
+<tr style="display:flex;flex-wrap:wrap;justify-content:center;width:100%;">
+<td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#ff4f8b;color:#ffffff;font-weight:800;font-size:13px;">1</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Group controls</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Use Back to Draft for scope review and Set to Done after the work is reviewed.</span></td>
+</tr></table>
+</div>
+</td><td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#f5a623;color:#ffffff;font-weight:800;font-size:13px;">2</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Open Adjustments</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Review the linked count records from the smart button.</span></td>
+</tr></table>
+</div>
+</td><td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#14b8a6;color:#ffffff;font-weight:800;font-size:13px;">3</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Compare quantities</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Check On Hand Quantity, Counted Quantity and Difference.</span></td>
+</tr></table>
+</div>
+</td><td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#8b5cf6;color:#ffffff;font-weight:800;font-size:13px;">4</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Count actions &amp; presets</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Use Request a Count, Relocate, Set to quantity on hand or Set to 0 as required.</span></td>
+</tr></table>
+</div>
+</td><td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#f97316;color:#ffffff;font-weight:800;font-size:13px;">5</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Line actions</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Review History, Apply the count or Clear the entered value.</span></td>
+</tr></table>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:1140px;margin:0 auto;border-radius:16px;overflow:hidden;background-color:#1a1236;border:1px solid #ddd5ee;">
+<a href="assets/inventory-adjustment-progress-and-counts.gif" target="_blank" rel="noopener noreferrer" title="Open full-size: Start the Adjustment and Review the Inventory Count Lines" style="font-family:Arial,Helvetica,sans-serif;display:block;line-height:0;"><img alt="Start the Adjustment and Review the Inventory Count Lines" loading="lazy" src="assets/inventory-adjustment-progress-and-counts.gif" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;height:auto;display:block;border:0;"/></a>
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;padding:14px 20px;background-color:#fff8e6;border-top:3px solid #ffc857;font-size:14px;color:#1d1633;text-align:left;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;padding:2px 9px;border-radius:6px;background-color:#ffc857;color:#1a1236;font-size:11px;font-weight:800;margin-right:8px;">COUNT REVIEW</span>Difference = Counted Quantity − On Hand Quantity. Confirm the actual physical count before applying a zero value.</div>
+</div>
+</section>
+<section class="oe_container" id="apply-history" style="width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;text-align:center;padding-top:40px;">
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:920px;margin:0 auto 24px;text-align:center;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#ff5c8a;margin:0 0 8px;">03 · Quantity Update &amp; Traceability</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;font-size:clamp(22px, 4.2vw, 38px);line-height:1.12;font-weight:800;letter-spacing:-0.02em;margin:8px 0 12px;color:#1d1633;">Record the adjustment reason and review stock history</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:17px;color:#625b7a;max-width:820px;margin:0 auto 16px;line-height:1.55;">Review the quantity-update prompt, then use the movement history to identify the relevant adjustment.</p>
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:900px;margin:16px auto 0;border-collapse:separate;border-spacing:0;">
+<tr style="display:flex;flex-wrap:wrap;justify-content:center;width:100%;">
+<td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#ff4f8b;color:#ffffff;font-weight:800;font-size:13px;">1</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Explain the change</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Enter an Inventory Reason before confirming Update Quantities.</span></td>
+</tr></table>
+</div>
+</td><td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#f5a623;color:#ffffff;font-weight:800;font-size:13px;">2</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Inspect the reference</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Find the relevant product, date and movement reference.</span></td>
+</tr></table>
+</div>
+</td><td class="mdb-col-3" style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:4px;width:33.333%;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;background-color:#ffffff;border:1px solid #ece6f7;border-radius:12px;padding:10px 12px;text-align:left;">
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;width:100%;border-collapse:collapse;"><tr>
+<td style="font-family:Arial,Helvetica,sans-serif;width:34px;vertical-align:top;padding:0;"><span style="font-family:Arial,Helvetica,sans-serif;display:block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background-color:#14b8a6;color:#ffffff;font-weight:800;font-size:13px;">3</span></td>
+<td style="font-family:Arial,Helvetica,sans-serif;vertical-align:top;padding:0 0 0 6px;"><b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14.5px;font-weight:700;color:#1d1633;line-height:1.3;margin:0;">Review the result</b><span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:13px;color:#625b7a;line-height:1.45;margin-top:2px;">Check movement quantity, From / To locations and status.</span></td>
+</tr></table>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:1140px;margin:0 auto;border-radius:16px;overflow:hidden;background-color:#1a1236;border:1px solid #ddd5ee;">
+<a href="assets/apply-stock-adjustment-and-history.gif" target="_blank" rel="noopener noreferrer" title="Open full-size: Record the Adjustment Reason and Review Stock History" style="font-family:Arial,Helvetica,sans-serif;display:block;line-height:0;"><img alt="Record the Adjustment Reason and Review Stock History" loading="lazy" src="assets/apply-stock-adjustment-and-history.gif" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;height:auto;display:block;border:0;"/></a>
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;padding:14px 20px;background-color:#fff8e6;border-top:3px solid #ffc857;font-size:14px;color:#1d1633;text-align:left;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;padding:2px 9px;border-radius:6px;background-color:#ffc857;color:#1a1236;font-size:11px;font-weight:800;margin-right:8px;">TRACEABILITY</span>Enter the Inventory Reason, confirm Update Quantities and find the adjustment in the movement history.</div>
+</div>
+</section>
+<section class="oe_container" id="benefits" style="width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;text-align:center;padding-top:64px;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#ff5c8a;margin:0 0 8px;">Warehouse Stock Reconciliation</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;font-size:clamp(22px, 4.2vw, 38px);line-height:1.12;font-weight:800;letter-spacing:-0.02em;margin:8px 0 12px;color:#1d1633;">Make physical inventory counts easier to review</p>
+<div>
+<div class="row mdb-store-row justify-content-center" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;margin:24px auto 0;">
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;min-height:150px;max-width:100%;padding:24px;border-radius:18px;color:#ffffff;text-align:left;overflow:hidden;background-image:linear-gradient(150deg,#26206b,#0e0a2a);">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#ffffff;text-align:left;">Defined counting scope</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:6px 0 0;color:#ffffff;line-height:1.45;">Choose the products, locations or tracking references that need attention.</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;min-height:150px;max-width:100%;padding:24px;border-radius:18px;color:#ffffff;text-align:left;overflow:hidden;background-image:linear-gradient(150deg,#6842a2,#43286b);">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#ffffff;text-align:left;">Clear count responsibility</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:6px 0 0;color:#ffffff;line-height:1.45;">Keep the group reference, company, date and assignee visible.</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;min-height:150px;max-width:100%;padding:24px;border-radius:18px;color:#ffffff;text-align:left;overflow:hidden;background-image:linear-gradient(150deg,#0a9c9d,#076c7d);">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#ffffff;text-align:left;">Review before applying</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:6px 0 0;color:#ffffff;line-height:1.45;">Check physical counts and quantity differences before confirming updates.</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;min-height:150px;max-width:100%;padding:24px;border-radius:18px;color:#ffffff;text-align:left;overflow:hidden;background-image:linear-gradient(150deg,#f28b24,#c95329);">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#ffffff;text-align:left;">Understand the stock movement</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:6px 0 0;color:#ffffff;line-height:1.45;">Use references and locations to review the relevant adjustment history.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="oe_container" id="setup" style="width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;text-align:center;padding-top:64px;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#ff5c8a;margin:0 0 8px;">End-to-End Stock Count Process</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;font-size:clamp(22px, 4.2vw, 38px);line-height:1.12;font-weight:800;letter-spacing:-0.02em;margin:8px 0 12px;color:#1d1633;">How to complete an Odoo inventory adjustment in 5 steps</p>
+<div>
+<div class="row mdb-store-row justify-content-center" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;margin:24px auto 0;">
+<div class="col-12 col-md-6 col-xl" style="font-family:Arial,Helvetica,sans-serif;padding:7px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;min-height:170px;max-width:100%;background-color:#ffffff;border-radius:16px;padding:18px 16px 20px;border:1px solid #e8e1f5;text-align:left;overflow:hidden;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background-color:#ffc857;color:#1a1236;font-weight:800;font-size:14px;margin:0 0 12px;">1</span>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:16px;font-weight:700;color:#1d1633;line-height:1.3;margin:0 0 4px;">Define the scope</b>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0;font-size:13px;color:#625b7a;line-height:1.45;">Create the group and choose the products and locations.</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl" style="font-family:Arial,Helvetica,sans-serif;padding:7px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;min-height:170px;max-width:100%;background-color:#ffffff;border-radius:16px;padding:18px 16px 20px;border:1px solid #e8e1f5;text-align:left;overflow:hidden;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background-color:#ffc857;color:#1a1236;font-weight:800;font-size:14px;margin:0 0 12px;">2</span>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:16px;font-weight:700;color:#1d1633;line-height:1.3;margin:0 0 4px;">Start the session</b>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0;font-size:13px;color:#625b7a;line-height:1.45;">Use Start Adjustment and review the In Progress group.</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl" style="font-family:Arial,Helvetica,sans-serif;padding:7px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;min-height:170px;max-width:100%;background-color:#ffffff;border-radius:16px;padding:18px 16px 20px;border:1px solid #e8e1f5;text-align:left;overflow:hidden;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background-color:#ffc857;color:#1a1236;font-weight:800;font-size:14px;margin:0 0 12px;">3</span>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:16px;font-weight:700;color:#1d1633;line-height:1.3;margin:0 0 4px;">Record physical counts</b>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0;font-size:13px;color:#625b7a;line-height:1.45;">Open Adjustments and check the counted quantities and differences.</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl" style="font-family:Arial,Helvetica,sans-serif;padding:7px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;min-height:170px;max-width:100%;background-color:#ffffff;border-radius:16px;padding:18px 16px 20px;border:1px solid #e8e1f5;text-align:left;overflow:hidden;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background-color:#ffc857;color:#1a1236;font-weight:800;font-size:14px;margin:0 0 12px;">4</span>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:16px;font-weight:700;color:#1d1633;line-height:1.3;margin:0 0 4px;">Apply and review</b>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0;font-size:13px;color:#625b7a;line-height:1.45;">Enter the adjustment reason and inspect the relevant movement history.</p>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl" style="font-family:Arial,Helvetica,sans-serif;padding:7px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;overflow-wrap:break-word;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;min-height:170px;max-width:100%;background-color:#ffffff;border-radius:16px;padding:18px 16px 20px;border:1px solid #e8e1f5;text-align:left;overflow:hidden;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background-color:#ffc857;color:#1a1236;font-weight:800;font-size:14px;margin:0 0 12px;">5</span>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:16px;font-weight:700;color:#1d1633;line-height:1.3;margin:0 0 4px;">Complete the group</b>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0;font-size:13px;color:#625b7a;line-height:1.45;">Review the session and use Set to Done when the work is complete.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="oe_container" id="related-apps" style="width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;text-align:center;padding-top:64px;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#ff5c8a;margin:0 0 8px;">MindSpark Technologies</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;font-size:clamp(22px, 4.2vw, 38px);line-height:1.12;font-weight:800;letter-spacing:-0.02em;margin:8px 0 12px;color:#1d1633;">Our Unique Odoo applications</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:17px;color:#625b7a;max-width:660px;margin:0 auto 16px;line-height:1.55;">Select an app to open its Odoo Apps Store listing.</p>
+<!-- APPS:START -->
+<div>
+<div class="row mdb-store-row justify-content-center" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;margin:24px auto 0;">
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_dashboard" rel="noopener" target="_blank" title="M Dashboard – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="M Dashboard icon" height="44" width="44" loading="lazy" src="assets/apps/mst_dashboard.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">M Dashboard</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_bulk_product_image_import" rel="noopener" target="_blank" title="Bulk Product Image Import – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="Bulk Product Image Import icon" height="44" width="44" loading="lazy" src="assets/apps/mst_bulk_product_image_import.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">Bulk Product Image Import</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_custom_portal_dashboard_improved" rel="noopener" target="_blank" title="Customer Portal Dashboard – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="Customer Portal Dashboard icon" height="44" width="44" loading="lazy" src="assets/apps/mst_custom_portal_dashboard_improved.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">Customer Portal Dashboard</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_inventory_dashboard" rel="noopener" target="_blank" title="Inventory Dashboard – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="Inventory Dashboard icon" height="44" width="44" loading="lazy" src="assets/apps/mst_inventory_dashboard.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">Inventory Dashboard</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_website_vendor_portal_dashboard" rel="noopener" target="_blank" title="Vendor Portal Dashboard – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="Vendor Portal Dashboard icon" height="44" width="44" loading="lazy" src="assets/apps/mst_website_vendor_portal_dashboard.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">Vendor Portal Dashboard</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_visitor_checkin_system" rel="noopener" target="_blank" title="Visitor Management – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="Visitor Management icon" height="44" width="44" loading="lazy" src="assets/apps/mst_visitor_checkin_system.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">Visitor Management</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_advanced_user_security" rel="noopener" target="_blank" title="Advanced User Security – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="Advanced User Security icon" height="44" width="44" loading="lazy" src="assets/apps/mst_advanced_user_security.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">Advanced User Security</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_purchase_multi_level_approval" rel="noopener" target="_blank" title="Purchase Multi Level Approval – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="Purchase Multi Level Approval icon" height="44" width="44" loading="lazy" src="assets/apps/mst_purchase_multi_level_approval.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">Purchase Multi Level Approval</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_subcontracting_management" rel="noopener" target="_blank" title="Subcontracting Management System – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="Subcontracting Management System icon" height="44" width="44" loading="lazy" src="assets/apps/mst_subcontracting_management.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">Subcontracting Management System</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_website_customer_vendor_portal_dashboard" rel="noopener" target="_blank" title="Customer &amp; Vendor Portal – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="Customer &amp; Vendor Portal icon" height="44" width="44" loading="lazy" src="assets/apps/mst_website_customer_vendor_portal_dashboard.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">Customer &amp; Vendor Portal</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_mems_instant_sales_automation" rel="noopener" target="_blank" title="Odoo Sales Automation – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="Odoo Sales Automation icon" height="44" width="44" loading="lazy" src="assets/apps/mst_mems_instant_sales_automation.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">Odoo Sales Automation</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;padding:8px;display:block;max-width:100%;min-width:0;vertical-align:top;font-size:16px;">
+<div style="font-family:Arial,Helvetica,sans-serif;padding:16px 12px;box-sizing:border-box;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:14px;text-align:center;">
+<a href="https://apps.odoo.com/apps/modules/20.0/mst_ai_vendor_dashboard" rel="noopener" target="_blank" title="AI Vendor Dashboard – Odoo Apps Store" style="font-family:Arial,Helvetica,sans-serif;display:block;text-decoration:none;color:#1d1633;">
+<img alt="AI Vendor Dashboard icon" height="44" width="44" loading="lazy" src="assets/apps/mst_ai_vendor_dashboard.png" style="font-family:Arial,Helvetica,sans-serif;width:44px;height:44px;max-width:44px;border-radius:12px;display:block;margin:0 auto 8px;border:0;"/>
+<b style="font-family:Arial,Helvetica,sans-serif;display:block;height:42px;font-size:14px;font-weight:700;line-height:1.4;color:#1d1633;margin:0 0 10px;">AI Vendor Dashboard</b>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;height:36px;line-height:36px;text-align:center;padding:0 8px;border-radius:10px;background-image:linear-gradient(135deg,#ff5c8a,#d6285a);color:#ffffff;font-weight:800;font-size:13px;">View in Odoo Apps Store <span aria-hidden="true">&#8599;</span></span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- APPS:END -->
+<p style="font-family:Arial,Helvetica,sans-serif;margin:22px 0 0;"><a href="https://apps.odoo.com/apps/modules/browse?search=MindSpark%20Technologies" target="_blank" rel="noopener noreferrer" style="font-family:Arial,Helvetica,sans-serif;display:inline-block;padding:13px 22px;border-radius:12px;text-decoration:none;font-weight:800;font-size:15px;max-width:100%;background-color:#ffffff;color:#75499a;border:1px solid #e8e1f5;">Browse all MindSpark apps &#8599;</a></p>
+</section>
+<section class="oe_container" id="faq" style="width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;text-align:center;padding-top:64px;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:700;color:#ff5c8a;margin:0 0 8px;">Frequently Asked Questions</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;font-size:clamp(22px, 4.2vw, 38px);line-height:1.12;font-weight:800;letter-spacing:-0.02em;margin:8px 0 12px;color:#1d1633;">Odoo stock inventory adjustment FAQ</p>
+<details style="font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:10px auto;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:12px;padding:14px 18px;text-align:left;">
+<summary style="font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:16px;color:#1d1633;line-height:1.35;">Which product-selection modes are shown?</summary>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:8px 0 0 0;font-size:14.5px;color:#625b7a;line-height:1.55;">All Products, Manual Selection, Product Category, One Product and Lot/Serial Number.</p>
+</details>
+<details style="font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:10px auto;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:12px;padding:14px 18px;text-align:left;">
+<summary style="font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:16px;color:#1d1633;line-height:1.35;">Can I include more than one inventory location?</summary>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:8px 0 0 0;font-size:14.5px;color:#625b7a;line-height:1.55;">Yes. The examples select WH/Inspection Location and WH/Stock together. Review Exclude Sublocation when defining the scope.</p>
+</details>
+<details style="font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:10px auto;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:12px;padding:14px 18px;text-align:left;">
+<summary style="font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:16px;color:#1d1633;line-height:1.35;">How do I count a tracked product?</summary>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:8px 0 0 0;font-size:14.5px;color:#625b7a;line-height:1.55;">Choose Lot/Serial Number mode, select the product and tracking reference, then review the count locations.</p>
+</details>
+<details style="font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:10px auto;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:12px;padding:14px 18px;text-align:left;">
+<summary style="font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:16px;color:#1d1633;line-height:1.35;">What does the quantity difference mean?</summary>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:8px 0 0 0;font-size:14.5px;color:#625b7a;line-height:1.55;">It is the physical Counted Quantity minus the recorded On Hand Quantity. Review it before applying the adjustment.</p>
+</details>
+<details style="font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:10px auto;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:12px;padding:14px 18px;text-align:left;">
+<summary style="font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:16px;color:#1d1633;line-height:1.35;">Where is the inventory adjustment reason entered?</summary>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:8px 0 0 0;font-size:14.5px;color:#625b7a;line-height:1.55;">The highlighted Apply All flow opens Inventory Adjustment Reference / Reason. Enter the reason and confirm with Update Quantities.</p>
+</details>
+<details style="font-family:Arial,Helvetica,sans-serif;max-width:900px;margin:10px auto;background-color:#ffffff;border:1px solid #e8e1f5;border-radius:12px;padding:14px 18px;text-align:left;">
+<summary style="font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:16px;color:#1d1633;line-height:1.35;">What can I check in stock history?</summary>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:8px 0 0 0;font-size:14.5px;color:#625b7a;line-height:1.55;">Review the movement date, reference, product, From / To locations, quantity and status. Identify the relevant adjustment among other stock movements.</p>
+</details>
+<div style="font-family:Arial,Helvetica,sans-serif;margin:22px auto 0;padding:16px 18px;border-radius:12px;background-color:#fff7e0;border-left:4px solid #ffc857;font-size:14px;max-width:900px;text-align:left;color:#1d1633;">
+<strong>Technical requirements:</strong> The workflow is demonstrated in Odoo 18 Community and uses the Inventory app. <b>Technical module:</b> mst_stock_inventory.</div>
+</section>
+<section class="oe_container" style="width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;color:#1d1633;line-height:1.55;">
+<!-- COMPATIBILITY -->
+<div style="font-family:Arial,Helvetica,sans-serif;margin:18px 0 28px;padding:22px 28px;border-radius:18px;background-color:#fdf7fb;background-image:linear-gradient(135deg,#fdf7fb,#f7f7ff);border:1px solid #e9d7e4;color:#000000;text-align:left;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">Odoo Compatibility &amp; Support</p>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;font-size:16px;line-height:1.9;color:#555555;"><b>Fully compatible with Odoo 18 Community &amp; Enterprise Editions</b>, with support, implementation, and deployment services available for <b>all Odoo versions </b>based on your business requirements.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;font-size:16px;line-height:1.9;color:#555555;">Includes <b>FREE 90 Days Support (from the module purchase date)</b>, covering installation assistance, configuration guidance, bug fixes, and functional support for the purchased module.</p>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0 0 12px;font-size:16px;line-height:1.9;color:#555555;">We also offer <b>customization, feature enhancements, third-party integrations, migration, and seamless integration with your existing Odoo system,</b> tailored to your business workflows and operational requirements, <b>subject to applicable terms and conditions.</b></p>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0;font-size:16px;line-height:1.9;color:#555555;">For further assistance or service inquiries, <b>please contact us at <a href="mailto:odooapps@mindsparktechnologies.com" style="font-family:Arial,Helvetica,sans-serif;color:#75499a;text-decoration:none;display:inline;white-space:normal;">odooapps@mindsparktechnologies.com</a></b></p>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:12px 0 0;font-size:16px;line-height:1.9;color:#555555;">Our experienced Odoo team is ready to help you maximize the value of your Odoo ERP system and achieve your business goals efficiently.</p>
+</div>
+<section style="padding:56px 16px 48px;background-color:#fff;background-image:linear-gradient(180deg,rgba(176,19,123,0.14) 0%,#fff 100%);font-family:Arial,Helvetica,sans-serif;color:#111827;border-radius:24px;border:1px solid #e6e6e6;">
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:960px;margin:0 auto;">
+<div style="font-family:Arial,Helvetica,sans-serif;text-align:center;max-width:620px;margin:0 auto 8px;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:inline-block;padding:6px 14px;border-radius:999px;background-color:#fbe4f1;color:#a3126f;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;">MindSpark Technologies</span>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;margin:16px 0 10px;font-size:36px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#0f6d7a;">Odoo Services</p>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:0;font-size:16px;line-height:1.6;color:#4b5563;">Six services around one team — from the first configuration to the support ticket.</p>
+</div>
+<img alt="MindSpark Odoo Services" src="asset/footer/our services.png" style="font-family:Arial,Helvetica,sans-serif;width:100%;display:block;border-radius:14px;border:0;max-width:100%;height:auto;"/>
+</div>
+</section>
+<!-- DEMO CTA - SIMPLE SAFE VERSION -->
+<div style="font-family:Arial,Helvetica,sans-serif;width:100%;margin:24px 0 46px;text-align:center;box-sizing:border-box;">
+<div style="font-family:Arial,Helvetica,sans-serif;border:1px solid #e6e6e6;border-radius:15px;background-color:#fff;background-image:linear-gradient(180deg,rgba(176,19,123,0.14) 0%,#fff 65%);padding:42px 5px;box-sizing:border-box;">
+<div class="row mdb-demo-row" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;margin:0;">
+<div class="col-12 col-md-6 mdb-demo-copy" style="font-family:Arial,Helvetica,sans-serif;display:block;vertical-align:middle;max-width:100%;min-width:0;padding:8px 14px;text-align:left;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:32px;font-weight:800;line-height:1.2;margin:8px 0 12px;padding:0;color:#1d1633;letter-spacing:-0.02em;font-size:36px;line-height:1.2;font-weight:900;color:#1f2933;margin:0 0 18px;letter-spacing:1px;"><span style="font-family:Arial,Helvetica,sans-serif;background-color:#b0137b;border-radius:8px;color:#ffffff;padding:0 8px;">BOOK</span> YOUR<br/>PERSONALIZED DEMO</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.8;color:#8B4E7B;font-weight:800;margin:0 0 24px;">We are available 24/7 for your service.<br/>Contact Us Today!</p>
+<div style="font-family:Arial,Helvetica,sans-serif;margin-top:20px;">
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14px;line-height:1.8;color:#75499a;font-weight:800;margin:6px 0;"><img alt="Call" src="asset/footer/phone_icon.png" style="font-family:Arial,Helvetica,sans-serif;width:18px;display:inline-block;vertical-align:middle;margin-right:10px;border:0;max-width:100%;height:auto;"/> USA - +1 689 229 3600</span>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14px;line-height:1.8;color:#75499a;font-weight:800;margin:6px 0;"><img alt="Call" src="asset/footer/phone_icon.png" style="font-family:Arial,Helvetica,sans-serif;width:18px;display:inline-block;vertical-align:middle;margin-right:10px;border:0;max-width:100%;height:auto;"/> IND - +91 98652 63317</span>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;font-size:14px;line-height:1.8;color:#75499a;font-weight:800;margin:6px 0;word-break:break-word;"><img alt="Mail" src="asset/footer/mail_icon.png" style="font-family:Arial,Helvetica,sans-serif;width:18px;display:inline-block;vertical-align:middle;margin-right:10px;border:0;max-width:100%;height:auto;"/> <a href="mailto:odooapps@mindsparktechnologies.com" style="font-family:Arial,Helvetica,sans-serif;color:#75499a;text-decoration:none;">odooapps@mindsparktechnologies.com</a></span>
+<a href="mailto:odooapps@mindsparktechnologies.com" style="font-family:Arial,Helvetica,sans-serif;display:inline-block;margin:12px 0 4px;padding:12px 22px;max-width:100%;box-sizing:border-box;background-color:#b0137b;color:#ffffff;font-size:14px;font-weight:800;letter-spacing:0.08em;line-height:1.3;text-align:center;text-decoration:none;border-radius:12px;">SEND MAIL</a>
+</div>
+</div>
+<div class="col-12 col-md-6 mdb-demo-qr" style="font-family:Arial,Helvetica,sans-serif;display:block;vertical-align:middle;max-width:100%;min-width:0;padding:8px 14px;text-align:center;">
+<a href="https://mindsparktechnologies.com/odoo-enquiry/" target="_blank" rel="noopener noreferrer" style="font-family:Arial,Helvetica,sans-serif;display:block;width:240px;max-width:100%;margin:10px auto 0;text-decoration:none;"><img alt="Scan to Enquire" src="asset/footer/QR.png" style="font-family:Arial,Helvetica,sans-serif;display:block;width:100%;margin:0;border:0;border-radius:16px;max-width:100%;height:auto;"/></a>
+<span style="font-family:Arial,Helvetica,sans-serif;display:block;margin:12px auto 0;padding:10px 20px;max-width:320px;box-sizing:border-box;background-color:#fff6dc;border:1px solid #efd28a;border-radius:28px;color:#a67c00;font-size:14px;font-weight:700;line-height:1.4;text-align:center;text-decoration:none;">Scan or select to enquire</span>
+</div>
+</div>
+</div>
+</div>
+<!-- STATS -->
+<div style="font-family:Arial,Helvetica,sans-serif;width:100%;margin:24px 0 0;text-align:center;box-sizing:border-box;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:clamp(20px, 3.6vw, 34px);line-height:1.25;font-weight:800;color:#333;margin:0 0 30px;">What Makes Us The Best Choice</p>
+<div class="row mdb-store-row justify-content-center" style="font-family:Arial,Helvetica,sans-serif;width:100%;max-width:100%;margin:0;text-align:center;">
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;display:block;vertical-align:top;max-width:100%;min-width:0;padding:10px;text-align:left;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;border:1px solid #e6e6e6;border-radius:15px;background-color:#fff;background-image:linear-gradient(180deg,rgba(176,19,123,0.14) 0%,#fff 65%);padding:24px;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">APPS</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;font-weight:700;color:#b0137b;margin:0;">Custom Odoo apps for smarter workflows.</p>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:42px;font-weight:900;color:#a11d7d;margin-top:28px;">150+</div>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;display:block;vertical-align:top;max-width:100%;min-width:0;padding:10px;text-align:left;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;border:1px solid #e6e6e6;border-radius:15px;background-color:#fff;background-image:linear-gradient(180deg,rgba(176,19,123,0.14) 0%,#fff 65%);padding:24px;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">CLIENTS</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;font-weight:700;color:#b0137b;margin:0;">Trusted by businesses worldwide.</p>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:42px;font-weight:900;color:#a11d7d;margin-top:28px;">530+</div>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;display:block;vertical-align:top;max-width:100%;min-width:0;padding:10px;text-align:left;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;border:1px solid #e6e6e6;border-radius:15px;background-color:#fff;background-image:linear-gradient(180deg,rgba(176,19,123,0.14) 0%,#fff 65%);padding:24px;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">PRODUCTS</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;font-weight:700;color:#b0137b;margin:0;">Ready-to-use, high-quality modules.</p>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:42px;font-weight:900;color:#a11d7d;margin-top:28px;">40+</div>
+</div>
+</div>
+<div class="col-12 col-md-6 col-xl-3" style="font-family:Arial,Helvetica,sans-serif;display:block;vertical-align:top;max-width:100%;min-width:0;padding:10px;text-align:left;">
+<div style="font-family:Arial,Helvetica,sans-serif;display:block;height:100%;max-width:100%;border:1px solid #e6e6e6;border-radius:15px;background-color:#fff;background-image:linear-gradient(180deg,rgba(176,19,123,0.14) 0%,#fff 65%);padding:24px;">
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0 0 8px;padding:0;color:#1d1633;text-align:left;">PROJECTS</p>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.65;font-weight:700;color:#b0137b;margin:0;">Delivered with precision and expertise.</p>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:42px;font-weight:900;color:#a11d7d;margin-top:28px;">750+</div>
+</div>
+</div>
+</div>
+<p style="font-family:Arial,Helvetica,sans-serif;margin:28px 0 0;font-size:13px;color:#625b7a;">MindSpark Technologies · Odoo applications and business solutions.</p>
+</div>
+</section>
+</body>
+</html>
